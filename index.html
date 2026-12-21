@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="点击屏幕" />
+  <title>……</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+  </div>
+
+  <main class="stage" id="stage">
+    <!-- 标题：先居中，1 秒后移到屏幕上方 -->
+    <div class="phrase-layer">
+      <h1 class="phrase" id="phrase"><span class="line">没想到你会找到这里</span></h1>
+    </div>
+
+    <!-- 内容区：提示 / 密码框 / 文字，叠在同一格中切换 -->
+    <div class="content">
+      <button class="hint" id="hint" type="button" aria-label="点击屏幕">
+        <span class="hint-dot" aria-hidden="true"></span>
+        <span>点击屏幕</span>
+      </button>
+
+      <section class="gate" id="gate" hidden>
+        <label class="gate-label" for="password-input">提取文字请输入密码：</label>
+        <form class="gate-form" id="gate-form" novalidate>
+          <input
+            class="gate-input"
+            id="password-input"
+            type="password"
+            inputmode="numeric"
+            autocomplete="off"
+            placeholder="请输入密码"
+          />
+          <button class="gate-btn" type="submit">提取</button>
+        </form>
+        <p class="gate-msg" id="gate-msg" role="alert" aria-live="polite"></p>
+      </section>
+
+      <section class="poem-wrap" id="poem-wrap" hidden>
+        <!-- 内容由 script.js 在输对密码后解密并填入，源码里没有原文 -->
+        <div class="poem" id="poem"></div>
+      </section>
+    </div>
+  </main>
+
+  <noscript>
+    <p style="position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; color: #f4f2ff; font-family: sans-serif; text-align: center;">
+      请启用 JavaScript 后刷新页面
+    </p>
+    <style>
+      .stage,
+      .bg {
+        display: none;
+      }
+    </style>
+  </noscript>
+
+  <script src="script.js"></script>
+</body>
+</html>
